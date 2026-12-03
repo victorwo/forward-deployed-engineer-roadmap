@@ -48,11 +48,14 @@ function escapeHTML(value) {
 }
 function updateStats(total, done) {
   const percent = total ? Math.round(done / total * 100) : 0;
-  document.querySelector("#progress-value").textContent = percent + "%";
   document.querySelector("#progress-bar").style.width = percent + "%";
-  document.querySelector("#progress-detail").textContent = done + " de " + total + " conteúdos concluídos";
-  document.querySelector("#done-value").textContent = done;
-  document.querySelector("#remaining-value").textContent = Math.max(total - done, 0) + " conteúdos pela frente";
+  document.querySelector("#progress-detail").textContent = percent + "% da trilha concluída";
+  document.querySelector("#done-value").innerHTML = done + " <small>/ " + total + "</small>";
+  document.querySelector("#remaining-value").textContent = Math.max(total - done, 0);
+  document.querySelector("#hero-percent").textContent = percent + "%";
+  document.querySelector("#hero-ring").style.setProperty("--progress", percent + "%");
+  document.querySelector("#hero-finished").textContent = done + " de " + total + " tópicos";
+  document.querySelector("#continue-label").textContent = done ? "Continuar minha jornada" : "Começar minha jornada";
   const today = localDay();
   const yesterdayDate = new Date();
   yesterdayDate.setDate(yesterdayDate.getDate() - 1);
@@ -69,7 +72,9 @@ function updateStats(total, done) {
 }
 function render() {
   const total = roadmap.reduce((sum, step) => sum + step.links.length, 0);
-  const done = state.completed.size;
+  const validIds = new Set(roadmap.flatMap(step => step.links.map((_, index) => step.number + ":" + index)));
+  const done = [...state.completed].filter(id => validIds.has(id)).length;
+  const nextStep = roadmap.find(step => step.links.some((_, index) => !state.completed.has(step.number + ":" + index)))?.number;
   updateStats(total, done);
   let previousComplete = true;
   list.innerHTML = roadmap.map((step, index) => {
@@ -92,7 +97,7 @@ function render() {
       return '<details class="step-card ' + statusClass + '" data-step="' + step.number + '"><summary class="step-summary">' + heading + '<span class="lock-note"><b>🔒</b> Conclua a etapa anterior</span></summary></details>';
     }
     previousComplete = complete;
-    return '<details class="step-card ' + statusClass + '" data-step="' + step.number + '"' + (openStep === step.number || (openStep === null && index === 0) ? " open" : "") + '><summary class="step-summary">' + heading + meter + '<span class="chevron">⌄</span></summary><div class="step-items">' + content + '</div></details>';
+    return '<details class="step-card ' + statusClass + '" data-step="' + step.number + '"' + (openStep === step.number || (openStep === null && step.number === nextStep) ? " open" : "") + '><summary class="step-summary">' + heading + meter + '<span class="chevron">⌄</span></summary><div class="step-items">' + content + '</div></details>';
   }).join("");
   list.querySelectorAll(".step-card.locked").forEach(card => {
     card.addEventListener("click", event => { event.preventDefault(); });
