@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-buttons="solid" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Acompanhe sua jornada para se tornar um Forward Deployed Engineer em IA.">
+  <title>FDE Path: sua jornada em IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('m-enter');</script>
+</head>
+<body>
+  <a class="skip-link" href="#roadmap">Pular para a trilha</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="FDE Path, início"><span class="brand-mark">f<span>.</span></span><span>fde<span class="brand-light"> path</span></span></a>
+    <div class="top-actions"><span class="local-badge"><i></i> Progresso salvo</span><button id="reset" class="quiet-button" type="button">↺ <span>Recomeçar</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero" data-enter>
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> SEU MAPA DE APRENDIZADO</div>
+        <h1>De curioso em IA<br>a <em>FDE em ação.</em></h1>
+        <p>Aprenda a levar soluções de IA do primeiro protótipo à vida real. Um passo de cada vez, no seu ritmo.</p>
+        <a class="jump-link" href="#roadmap"><span id="continue-label">Começar minha jornada</span><b>↗</b></a>
+        <div class="hero-note"><span>✓</span> Seu progresso fica salvo neste dispositivo</div>
+      </div>
+      <div class="hero-art" aria-label="Resumo visual da sua jornada">
+        <div class="art-topline"><span>JORNADA FDE</span><span class="live-mark"><i></i> EM ANDAMENTO</span></div>
+        <div class="art-meter"><div class="meter-ring" id="hero-ring"><div class="ring-center"><strong id="hero-percent">0%</strong><span>concluído</span></div></div><div class="meter-copy"><strong id="hero-finished">0 de 0 tópicos</strong><span>Seu próximo passo<br>está logo ali.</span></div></div>
+        <div class="art-landmark"><span class="landmark-dot done">✓</span><span class="landmark-line filled"></span><span class="landmark-dot current">✳</span><span class="landmark-line"></span><span class="landmark-dot">◦</span><span class="landmark-line"></span><span class="landmark-dot">◦</span><div class="landmark-labels"><span>Fundamentos</span><span>Construir</span><span>Entregar</span></div></div>
+        <div class="art-footer"><span>15 ETAPAS</span><span class="footer-flourish">✳</span><span>UM FUTURO DE CADA VEZ</span></div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Resumo do progresso">
+      <article class="stat-card progress-card"><div class="stat-icon green">✓</div><div><span class="stat-label">TÓPICOS CONCLUÍDOS</span><strong id="done-value">0 <small>/ 0</small></strong><div class="progress-track"><span id="progress-bar"></span></div><small id="progress-detail">Carregando roadmap…</small></div></article>
+      <article class="stat-card"><div class="stat-icon amber">✳</div><div><span class="stat-label">SEQUÊNCIA DE ESTUDO</span><strong><span id="streak-value">0</span> <em>dias</em></strong><small id="streak-detail">Complete algo hoje para começar</small></div></article>
+      <article class="stat-card"><div class="stat-icon blue">↗</div><div><span class="stat-label">AINDA PELA FRENTE</span><strong id="remaining-value">…</strong><small>tópicos esperando por você</small></div></article>
+    </section>
+    <section class="roadmap-section" id="roadmap"><div class="roadmap-heading"><div><div class="eyebrow">O CAMINHO À SUA FRENTE</div><h2>Sua trilha FDE</h2><p>Explore cada etapa no seu ritmo. Marque os tópicos conforme avança.</p></div><div class="legend"><span><i class="legend-dot done"></i>Concluída</span><span><i class="legend-dot current"></i>Disponível</span><span><i class="legend-dot locked"></i>Bloqueada</span></div></div>
+      <div class="roadmap-layout"><div id="roadmap-list" class="roadmap-list" aria-live="polite"><div class="loading">Montando sua trilha…</div></div>
+      <aside class="journey-aside"><div class="aside-card encouragement"><span class="encouragement-star">✳</span><div class="eyebrow">LEMBRETE DE HOJE</div><h3>Feito é melhor que perfeito.</h3><p>Uma leitura de cada vez. Cada tópico concluído é mais uma ferramenta na sua caixa de FDE.</p><div class="aside-signature">Sua jornada, no seu ritmo</div></div><div class="aside-card completion-card"><div class="eyebrow">QUANDO VOCÊ CHEGAR LÁ</div><div class="completion-illustration"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="trophy">✦</span><i>✳</i></div><strong>Pronto para o mundo real.</strong><p>Conhecimento para construir, provar e entregar IA que funciona.</p><a href="#roadmap" class="aside-link">Vamos nessa <span>→</span></a></div></aside></div>
+    </section>
+    <footer><span>Um passo de cada vez.</span><a href="https://github.com/victorwo/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Conteúdo baseado no roadmap original <span>↗</span></a></footer>
+  </main>
+  <dialog id="confirm-reset"><form method="dialog"><div class="dialog-mark">↻</div><h2>Começar de novo?</h2><p>Seu progresso e sua sequência salvos neste navegador serão apagados.</p><div class="dialog-actions"><button class="quiet-button" value="cancel">Manter progresso</button><button class="danger-button" id="confirm-reset-button" value="confirm">Zerar tudo</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
